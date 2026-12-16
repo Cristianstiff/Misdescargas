@@ -117,6 +117,9 @@ const DOWNLOADS = [
   {id:"tiktok-francia-apk", icon:"📱", title:"Descargar TikTok Francia APK gratis", desc:"Instala TikTok en tu Android con el APK de Uptodown. Descarga el archivo, ábrelo y acepta la instalación desde tu navegador cuando el móvil te lo pida.", cat:"Apps", size:"Según versión", url:"https://tiktok.uptodown.com/android"}
 ];
 const WAIT_SECONDS = 5;
+/* POPUNDER DE ADSTERRA: pega aquí SOLO la dirección del script (lo que va dentro de src='...').
+   Solo se cargará cuando alguien pulse Descargar, no mientras navega. Déjalo vacío si aún no lo tienes. */
+const POPUNDER_URL = "https://accountut.com/1/60bfc2923aaf604b7d72ab3ef37ce22f";
 
 /* ============ CÓDIGO DE LA WEB ============ */
 const $=id=>document.getElementById(id);
@@ -190,7 +193,16 @@ function route(){
 }
 addEventListener("hashchange",route);
 
+let popLoaded=false;
+function loadPopunder(){
+  if(!POPUNDER_URL||popLoaded) return;
+  popLoaded=true;
+  const sc=document.createElement("script");
+  sc.src=POPUNDER_URL.startsWith("//")?"https:"+POPUNDER_URL:POPUNDER_URL;
+  document.body.appendChild(sc);
+}
 function openModal(d){
+  loadPopunder();
   current=d; $("mn").textContent=d.title+" · "+d.size;
   $("go").disabled=true; $("modal").classList.add("open");
   let n=WAIT_SECONDS; $("count").textContent=n; $("count").hidden=false;
