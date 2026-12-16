@@ -68,8 +68,6 @@ footer a{color:inherit}
 </head>
 <body>
 
-<!-- ADSTERRA: Popunder en toda la web -->
-<script data-cfasync="false" src="https://accountut.com/1/60bfc2923aaf604b7d72ab3ef37ce22f"></script>
 
 <div class="wrap">
   <nav><a class="logo" href="#">Mi<b>Descargas</b></a><span class="pill">100% gratis</span></nav>
@@ -222,5 +220,7 @@ $("go").onclick=()=>{ if(current){ window.open(current.url,"_blank","noopener");
 route();
 if(POPUNDER_AL_ABRIR) loadPopunder();
 </script>
+<!-- ADSTERRA: Popunder en toda la web (al final para no frenar la carga) -->
+<script data-cfasync="false" async src="https://accountut.com/1/60bfc2923aaf604b7d72ab3ef37ce22f"></script>
 </body>
 </html>
