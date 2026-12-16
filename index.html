@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiDescargas – Descargas gratis</title>
+<meta name="description" content="Descarga archivos gratis, sin registro y con un solo clic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f3ff;--card:#fff;--ink:#1b1740;--muted:#625e85;--accent:#5b3df5;--accent2:#ff5d8f;--line:#e2defa;--r:20px;
+--c0:#ffe3ec;--c1:#dff3ff;--c2:#fff1c9;--c3:#dcf8e4;--c4:#eadfff}
+@media (prefers-color-scheme:dark){:root{--bg:#120f2b;--card:#1c1840;--ink:#f1eeff;--muted:#a9a4d1;--accent:#8a73ff;--line:#2e2862;
+--c0:#4a1e36;--c1:#17364d;--c2:#4a3b12;--c3:#173e27;--c4:#33265f}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-weight:800;font-size:1.35rem;color:var(--ink);text-decoration:none}
+.logo b{color:var(--accent2)}
+.pill{background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:99px}
+.hero{padding:26px 0 8px}
+.hero h1{font-size:clamp(2.1rem,7vw,3.7rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px;font-weight:800;max-width:14ch}
+.hero p{font-size:1.1rem;color:var(--muted);margin:0 0 22px;max-width:46ch}
+.search{width:100%;max-width:560px;padding:17px 20px;font-size:1.05rem;border:2px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink)}
+.search:focus,.btn:focus-visible,.tab:focus-visible,.sbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0 0;color:var(--muted);font-size:.9rem;font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px}
+.tab{border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:99px;cursor:pointer;font-size:.92rem;font-weight:600}
+.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ad{margin:20px auto;text-align:center;min-height:50px;overflow:hidden}
+.ad-placeholder{border:2px dashed var(--line);color:var(--muted);padding:18px;border-radius:var(--r);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;padding:6px 0 10px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.item:hover{transform:translateY(-3px);border-color:var(--accent)}
+.thumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;position:relative}
+.free{position:absolute;top:12px;left:12px;background:var(--accent2);color:#fff;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:99px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.item h3{margin:0;font-size:1.15rem;line-height:1.25}
+.item p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+a.t{color:inherit;text-decoration:none}a.t:hover{text-decoration:underline}
+.meta{font-size:.82rem;color:var(--muted);font-weight:600}
+.row{display:flex;gap:8px;margin-top:4px}.row .btn{flex:1}
+.btn{background:var(--accent);color:#fff;border:0;padding:12px 16px;border-radius:99px;font-size:.95rem;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.alt{background:transparent;color:var(--accent);border:2px solid var(--line)}
+.btn.big{padding:15px 28px;font-size:1.05rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.empty{text-align:center;color:var(--muted);padding:50px 0}
+.detail{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:26px;margin-top:8px}
+.detail .thumb{border-radius:20px;margin-bottom:16px;height:150px}
+.detail h2{margin:6px 0;font-size:clamp(1.6rem,5vw,2.2rem);letter-spacing:-.02em}
+.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:.95rem}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 8px}
+.sbtn{padding:10px 16px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600}
+.linkbox{display:flex;gap:8px;margin-top:10px}.linkbox input{flex:1;min-width:0;padding:11px 16px;border:2px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink)}
+footer{margin-top:30px;padding:30px 0 44px;color:var(--muted);font-size:.88rem;text-align:center;border-top:2px solid var(--line)}
+footer a{color:inherit}
+.modal{position:fixed;inset:0;background:rgba(18,15,43,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.open{display:flex}
+.box{background:var(--card);border-radius:28px;padding:26px;max-width:420px;width:100%;text-align:center}
+.box h2{margin:0 0 4px;font-size:1.3rem}
+.count{font-family:"Bricolage Grotesque",sans-serif;font-size:3.2rem;font-weight:800;color:var(--accent);margin:6px 0}
+.close{background:none;border:0;color:var(--muted);cursor:pointer;margin-top:12px;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<!-- ADSTERRA: pega aquí tu código "Popunder" o "Social Bar" (una sola vez) -->
+
+<div class="wrap">
+  <nav><a class="logo" href="#">Mi<b>Descargas</b></a><span class="pill">100% gratis</span></nav>
+  <header class="hero" id="hero">
+    <h1>Descarga gratis, sin complicaciones.</h1>
+    <p>Archivos listos para usar. Sin registro y con un solo clic.</p>
+    <input class="search" id="q" type="search" placeholder="¿Qué quieres descargar?" aria-label="Buscar descargas">
+    <div class="trust"><span>✓ Sin registro</span><span>✓ Descarga directa</span><span>✓ Siempre gratis</span></div>
+    <div class="tabs" id="tabs"></div>
+  </header>
+
+  <main>
+    <!-- ANUNCIO 1: banner superior (728x90 o 320x50) -->
+    <div class="ad"><div class="ad-placeholder">Espacio de anuncio · Banner superior</div></div>
+
+    <section id="detail" hidden></section>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No hay resultados. Prueba con otra búsqueda.</p>
+
+    <!-- ANUNCIO 2: banner inferior -->
+    <div class="ad"><div class="ad-placeholder">Espacio de anuncio · Banner inferior</div></div>
+  </main>
+
+  <footer>
+    <p>© <span id="y"></span> MiDescargas · <a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Contacto</a></p>
+  </footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <h2 id="mt">Preparando tu descarga</h2>
+    <p class="meta" id="mn"></p>
+    <div class="count" id="count">5</div>
+    <!-- ANUNCIO 3: rectángulo mediano 300x250 -->
+    <div class="ad"><div class="ad-placeholder">Anuncio 300x250</div></div>
+    <button class="btn big" id="go" disabled>Descargar ahora</button><br>
+    <button class="close" id="cancel">Cancelar</button>
+  </div>
+</div>
+
+<script>
+/* ============ CONFIGURA AQUÍ TUS DESCARGAS ============
+   id (opcional): parte final del enlace directo  ->  tuweb.com/#fondos-hd
+   icon (opcional): un emoji para la tarjeta */
+const DOWNLOADS = [
+  {id:"tiktok-francia-apk", icon:"📱", title:"Descargar TikTok Francia APK gratis", desc:"Instala TikTok en tu Android con el APK de Uptodown. Descarga el archivo, ábrelo y acepta la instalación desde tu navegador cuando el móvil te lo pida.", cat:"Apps", size:"Según versión", url:"https://tiktok.uptodown.com/android"}
+];
+const WAIT_SECONDS = 5;
+
+/* ============ CÓDIGO DE LA WEB ============ */
+const $=id=>document.getElementById(id);
+const slugify=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+DOWNLOADS.forEach(d=>{d.id=d.id||slugify(d.title)});
+const linkFor=d=>location.href.split("#")[0]+"#"+d.id;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let cat="Todas", current=null, timer=null;
+$("y").textContent=new Date().getFullYear();
+
+const cats=["Todas",...new Set(DOWNLOADS.map(d=>d.cat))];
+const colorOf=d=>`var(--c${cats.indexOf(d.cat)%5})`;
+$("tabs").innerHTML=cats.map(c=>`<button class="tab" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+$("tabs").onclick=e=>{
+  const b=e.target.closest(".tab"); if(!b) return;
+  cat=b.dataset.c;
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-pressed",t===b));
+  render();
+};
+$("q").oninput=render;
+
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const list=DOWNLOADS.filter(d=>(cat==="Todas"||d.cat===cat)&&(d.title+d.desc).toLowerCase().includes(q));
+  $("grid").innerHTML=list.map(d=>{const i=DOWNLOADS.indexOf(d);return `<article class="item">
+    <div class="thumb" style="background:${colorOf(d)}"><span class="free">GRATIS</span>${d.icon||"📦"}</div>
+    <div class="body"><h3><a class="t" href="#${d.id}">${esc(d.title)}</a></h3><p>${esc(d.desc)}</p>
+    <span class="meta">${esc(d.cat)} · ${esc(d.size)}</span>
+    <div class="row"><button class="btn" data-i="${i}">Descargar</button><button class="btn alt" data-s="${i}">Compartir</button></div></div></article>`}).join("");
+  $("empty").hidden=list.length>0;
+}
+$("grid").onclick=e=>{
+  const b=e.target.closest("[data-i]"); if(b) return openModal(DOWNLOADS[b.dataset.i]);
+  const sh=e.target.closest("[data-s]"); if(sh) share(DOWNLOADS[sh.dataset.s]);
+};
+
+function share(d){
+  const url=linkFor(d);
+  if(navigator.share){navigator.share({title:d.title,text:d.desc,url}).catch(()=>{});}
+  else copy(url);
+}
+function copy(url,btn){
+  const done=()=>{if(btn){btn.textContent="¡Copiado!";setTimeout(()=>btn.textContent="Copiar",1500)}else alert("Enlace copiado:\n"+url)};
+  if(navigator.clipboard) navigator.clipboard.writeText(url).then(done,()=>prompt("Copia este enlace:",url));
+  else prompt("Copia este enlace:",url);
+}
+
+function showDetail(d){
+  const url=linkFor(d), u=encodeURIComponent(url), t=encodeURIComponent(d.title);
+  $("detail").innerHTML=`<a class="back" href="#">← Todas las descargas</a>
+    <div class="thumb" style="background:${colorOf(d)};margin-top:14px">${d.icon||"📦"}</div>
+    <h2>${esc(d.title)}</h2><p>${esc(d.desc)}</p>
+    <p class="meta">${esc(d.cat)} · ${esc(d.size)} · Gratis</p>
+    <button class="btn big" id="dgo">Descargar gratis</button>
+    <div class="share">
+      <a class="sbtn" target="_blank" rel="noopener" href="https://wa.me/?text=${t}%20${u}">WhatsApp</a>
+      <a class="sbtn" target="_blank" rel="noopener" href="https://t.me/share/url?url=${u}&text=${t}">Telegram</a>
+      <a class="sbtn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a>
+      <a class="sbtn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${u}&text=${t}">X</a>
+    </div>
+    <div class="linkbox"><input readonly value="${esc(url)}" aria-label="Enlace directo"><button class="btn" id="dcopy">Copiar</button></div>`;
+  $("dgo").onclick=()=>openModal(d);
+  $("dcopy").onclick=e=>copy(url,e.target);
+}
+function route(){
+  const id=decodeURIComponent(location.hash.slice(1));
+  const d=DOWNLOADS.find(x=>x.id===id);
+  $("detail").hidden=!d; $("grid").hidden=!!d; $("hero").hidden=!!d;
+  if(d){showDetail(d); document.title=d.title+" – Descargar gratis"; window.scrollTo(0,0);}
+  else{document.title="MiDescargas – Descargas gratis"; render();}
+}
+addEventListener("hashchange",route);
+
+function openModal(d){
+  current=d; $("mn").textContent=d.title+" · "+d.size;
+  $("go").disabled=true; $("modal").classList.add("open");
+  let n=WAIT_SECONDS; $("count").textContent=n; $("count").hidden=false;
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    n--; $("count").textContent=n;
+    if(n<=0){clearInterval(timer); $("count").hidden=true; $("go").disabled=false;}
+  },1000);
+}
+function closeModal(){clearInterval(timer); $("modal").classList.remove("open");}
+$("cancel").onclick=closeModal;
+$("modal").onclick=e=>{if(e.target===$("modal")) closeModal()};
+$("go").onclick=()=>{ if(current){ window.open(current.url,"_blank","noopener"); closeModal(); } };
+route();
+</script>
+</body>
+</html>
